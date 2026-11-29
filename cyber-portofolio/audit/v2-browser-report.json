@@ -1,0 +1,15 @@
+{
+  "base": "http://127.0.0.1:4173/",
+  "checkedAt": "2026-11-29T16:02:03.419Z",
+  "checks": [
+    "Layout, keyboard crystal, sections, modal focus and CV 1536×864",
+    "Layout, keyboard crystal, sections, modal focus and CV 1440×900",
+    "Layout, keyboard crystal, sections, modal focus and CV 390×844",
+    "Real WebGL idle, animated reversible opening, reduced motion, offscreen suspension and three automatic quality changes",
+    "Seven prerendered project pages",
+    "WebGL failure keeps the vector crystal interactive",
+    "Content and project pages readable without JavaScript"
+  ],
+  "errors": [],
+  "passed": true
+}

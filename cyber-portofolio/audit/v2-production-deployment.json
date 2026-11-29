@@ -1,0 +1,15 @@
+{
+  "publishedOn": "2026-11-29",
+  "approval": "Explicit user approval to publish on the main site",
+  "origin": "https://mohamed-abogourin-portfolio.awalabgr.workers.dev",
+  "worker": "mohamed-abogourin-portfolio",
+  "deploymentId": "123fe26c018f4cc38660a22adf3e88c6",
+  "sourceRevision": "649418ab3e1ec1f1196d9ff88ad25db4f85d1fc1",
+  "validatedWorkflowRun": 46281560516,
+  "checkedAt": "2026-11-29T16:17:56.259Z",
+  "passed": true,
+  "verifiedAssets": 27,
+  "indexable": true,
+  "missingPageStatus": 404,
+  "mainMerged": false
+}

@@ -1,0 +1,143 @@
+{
+  "origin": "https://mohamed-abogourin-portfolio-v2-preview.awalabgr.workers.dev",
+  "checkedAt": "2026-11-29T16:11:13.402Z",
+  "passed": true,
+  "verifiedAssets": 27,
+  "checks": [
+    {
+      "path": "/404.html",
+      "verifiedHash": "b6bab5c16e1a3ac593d3e36f8cdc1910",
+      "bytes": 821
+    },
+    {
+      "path": "/architecture-crepuscule.webp",
+      "verifiedHash": "0c8fa2bf78e459057219e68c9b2c2019",
+      "bytes": 107082
+    },
+    {
+      "path": "/assets/CrystalWebGL-BBIXyiue.js",
+      "verifiedHash": "2a34d0b5b0f98eb094196112270b3fd5",
+      "bytes": 16388
+    },
+    {
+      "path": "/assets/index-Ddgz8Q2C.js",
+      "verifiedHash": "a5a78cba3cd424cd4dc25237bc350f5d",
+      "bytes": 281998
+    },
+    {
+      "path": "/assets/index-DkeLZiFc.css",
+      "verifiedHash": "d7317d6dbee974af5840721da1102fbe",
+      "bytes": 100770
+    },
+    {
+      "path": "/assets/three-D2kGMnjl.js",
+      "verifiedHash": "3806c61b02679f3b56097f47248b6e2b",
+      "bytes": 530567
+    },
+    {
+      "path": "/bureau-nocturne.webp",
+      "verifiedHash": "feb463168b28f0c6c8cb8a5e18543c68",
+      "bytes": 126718
+    },
+    {
+      "path": "/cv-mohamed-abogourin.pdf",
+      "verifiedHash": "7c2fb99c373883c579934510ee671379",
+      "bytes": 72197
+    },
+    {
+      "path": "/favicon.svg",
+      "verifiedHash": "01df05c3b894e9d283511334c65b894c",
+      "bytes": 292
+    },
+    {
+      "path": "/fonts/cormorant-garamond-italic.woff2",
+      "verifiedHash": "6f2f5c3b1abc3d0bb035a927f66a90ca",
+      "bytes": 39260
+    },
+    {
+      "path": "/fonts/OFL.txt",
+      "verifiedHash": "5a2221db94c54139a9133dca6c71b6ea",
+      "bytes": 4385
+    },
+    {
+      "path": "/fonts/tinos-bold-italic.woff2",
+      "verifiedHash": "ba408c30bf0a14b5268e4d53624ff589",
+      "bytes": 21696
+    },
+    {
+      "path": "/fonts/tinos-bold.woff2",
+      "verifiedHash": "4823022ab2c053b57797af5b9d3e1d7e",
+      "bytes": 21720
+    },
+    {
+      "path": "/fonts/tinos-italic.woff2",
+      "verifiedHash": "9b01c513d4bec53539512c8b54e5d802",
+      "bytes": 21540
+    },
+    {
+      "path": "/fonts/Tinos-OFL.txt",
+      "verifiedHash": "cb3382d4643e8b02c12e322c220a3c76",
+      "bytes": 4383
+    },
+    {
+      "path": "/fonts/tinos.woff2",
+      "verifiedHash": "2284a53f01baf1a1844e21eabcde7ab9",
+      "bytes": 21196
+    },
+    {
+      "path": "/index.html",
+      "verifiedHash": "b21f497748a3ffaa1d2a8b93e99e7dea",
+      "bytes": 66385
+    },
+    {
+      "path": "/partage-portfolio.png",
+      "verifiedHash": "55d5170f4c5e2ce2dfc96f36eaa75117",
+      "bytes": 854437
+    },
+    {
+      "path": "/projets/bandit/index.html",
+      "verifiedHash": "82bef769b81deaab562b3aceee5d3f16",
+      "bytes": 12142
+    },
+    {
+      "path": "/projets/docker/index.html",
+      "verifiedHash": "67aaced761b6076186e718bf9695239e",
+      "bytes": 7602
+    },
+    {
+      "path": "/projets/monitoring/index.html",
+      "verifiedHash": "085177ebe41b6a8d8fd5cabaa4272cfd",
+      "bytes": 7402
+    },
+    {
+      "path": "/projets/pentest-lab/index.html",
+      "verifiedHash": "ef151a2859a78fdde80f9b54136e69ac",
+      "bytes": 7579
+    },
+    {
+      "path": "/projets/sahelsound/index.html",
+      "verifiedHash": "102f3ab8476b8653af6664d13f3f95a9",
+      "bytes": 7382
+    },
+    {
+      "path": "/projets/web/index.html",
+      "verifiedHash": "6e2a49e2720845a1d26bd9479984583c",
+      "bytes": 7777
+    },
+    {
+      "path": "/projets/windows-server/index.html",
+      "verifiedHash": "d0a00dba72bc9e6528eeb9372a20741e",
+      "bytes": 8273
+    },
+    {
+      "path": "/robots.txt",
+      "verifiedHash": "331ea9090db0c9f6f597bd9840fd5b17",
+      "bytes": 26
+    },
+    {
+      "path": "/sitemap.xml",
+      "verifiedHash": "a53d09e3e5cab758ece4e637b9860d3e",
+      "bytes": 864
+    }
+  ]
+}

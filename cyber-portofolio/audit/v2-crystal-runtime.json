@@ -1,0 +1,19 @@
+{
+  "measuredAt": "2026-11-29T16:03:01.514Z",
+  "browser": "158.0.4370.45",
+  "viewport": [
+    1536,
+    864
+  ],
+  "renderer": "ANGLE (Intel, Intel(R) HD Graphics 5500 (0x00001616) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "headless": true,
+  "sampleDurationMs": 3021.1999999997206,
+  "idleFps": 30.12048192771363,
+  "baselineIdleFps": 22.22222222222222,
+  "baselineCommit": "9c6565a32bcdfeb6432eddaa6a313e34f7ac650e",
+  "measuredRevision": "4d5a6c14818ad8e777d4c5b598ea0d1c1cee7c61",
+  "reducedMotionStopsFrames": true,
+  "reversibleOpening": true,
+  "passed": true,
+  "note": "Single short headless sample; not a manual device review, not an iPhone test, and RAM was not measured."
+}
