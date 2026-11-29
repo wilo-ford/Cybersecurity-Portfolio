@@ -2,10 +2,11 @@
 
 Branche : `design/editorial-luxury-cyber-v2` · [PR #1](https://github.com/wilo-ford/Cybersecurity-Portfolio/pull/1).
 
-Cette version est destinée à la validation. Aucun workflow ne déploie le site : GitHub Actions compile, teste et conserve les captures. La configuration de production `wrangler.jsonc` est conservée. La prévisualisation utilise uniquement `wrangler.preview.jsonc`, avec un nom de Worker distinct, sans binding, domaine personnalisé ni accès à des données de production.
+Cette version a été publiée en production le 29 novembre 2026 après l’accord explicite de Mohamed. La PR reste ouverte : aucune fusion dans `main` n’a été effectuée. GitHub Actions compile, teste et conserve les captures ainsi que le build ; aucun workflow ne déploie automatiquement. La configuration de production `wrangler.jsonc` est conservée. La prévisualisation utilise un Worker distinct, sans binding ni accès à des données de production.
 
 ## Examiner la version
 
+- Site principal : <https://mohamed-abogourin-portfolio.awalabgr.workers.dev/>
 - Prévisualisation séparée : <https://mohamed-abogourin-portfolio-v2-preview.awalabgr.workers.dev/>
 - [Accueil 1536 × 864](screenshots/accueil-1536x864.png)
 - [Accueil 1440 × 900](screenshots/accueil-1440x900.png)
@@ -95,6 +96,8 @@ pnpm deploy:preview
 Ce script reconstruit `dist/`, copie le résultat dans un `dist-preview/` propre, ajoute la non-indexation puis cible le Worker V2 séparé. Le déploiement de livraison peut aussi employer le connecteur Cloudflare via les API officielles d’upload de Static Assets ; aucun secret n’est versionné. Voir la [documentation Cloudflare](https://developers.cloudflare.com/workers/static-assets/direct-upload/).
 
 Ne lancer aucune publication de production et ne fusionner aucune PR sans l’approbation explicite de Mohamed.
+
+Après un nouvel accord de publication et avec Wrangler authentifié sur le compte du projet, `pnpm deploy` reconstruit le site puis publie la production via `wrangler.jsonc`. Le build de production conserve l’indexation ; seul le Worker de prévisualisation reçoit `noindex, nofollow`.
 
 ## Écarts et limites connus
 
