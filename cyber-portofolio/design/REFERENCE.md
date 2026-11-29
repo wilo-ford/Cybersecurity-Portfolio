@@ -19,4 +19,6 @@ Create a CLEAN BACKGROUND ASSET by carefully editing this supplied approved webs
 
 ## Adaptations délibérées
 
+Retouches de signature : Cormorant Garamond italique à graisse 700 est utilisé uniquement pour ABOGOURIN, avec des proportions naturelles et un tracé de volutes SVG adouci. Tinos reste utilisé pour Mohamed et les textes. La licence Cormorant figure dans `public/fonts/OFL.txt`. Les boutons de mode et de pause ont été retirés ; le rendu s’adapte automatiquement à l’appareil et aux préférences de mouvement du système.
+
 Le cristal est une géométrie interactive en temps réel, avec un rendu simplifié par rapport à l’illustration. Les pictogrammes sont des tracés vectoriels cohérents, sans logos d’outils non documentés. Git remplace Burp Suite dans les dix tuiles : le dépôt documente Git, tandis que l’utilisation personnelle de Burp Suite n’est pas confirmée. LinkedIn n’apparaît pas, faute d’URL réelle. Sur mobile, la composition est réorganisée verticalement et le cristal CSS conserve son ouverture interactive.

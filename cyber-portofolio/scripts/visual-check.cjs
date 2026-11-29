@@ -5,12 +5,11 @@ const fs=require('node:fs');
  try {
   fs.mkdirSync('screenshots',{recursive:true});
   for(const [width,height] of [[1536,864],[1440,900],[390,844]]){
-   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});const errors=[];
+   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});const errors=[];
    page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
    await page.goto(process.env.PORTFOLIO_URL||'http://127.0.0.1:4173/',{waitUntil:'networkidle'});
    await page.waitForTimeout(2200);await page.evaluate(()=>document.fonts.ready);
    if(width>900)await page.locator('.v2-webgl[data-ready=true]').waitFor();
-   const pause=page.getByRole('button',{name:'Pause',exact:true});if(await pause.count())await pause.click();
    await page.evaluate(()=>scrollTo(0,0));await page.waitForTimeout(250);
    await page.screenshot({path:`screenshots/accueil-${width}x${height}.png`});
    console.log(JSON.stringify({viewport:[width,height],errors,metrics:await page.evaluate(()=>({width:document.documentElement.scrollWidth,hero:document.querySelector('.v2-hero').getBoundingClientRect().height,canvas:document.querySelector('canvas')?.getBoundingClientRect().toJSON(),ready:document.querySelector('.v2-webgl')?.dataset.ready,progress:document.querySelector('.v2-webgl')?.dataset.progress}))}));

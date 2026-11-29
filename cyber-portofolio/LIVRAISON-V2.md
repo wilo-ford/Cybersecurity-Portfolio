@@ -24,7 +24,7 @@ La palette V2 s’applique également aux schémas, terminaux, voyants, aperçus
 
 Le cristal Three.js comporte huit fragments de verre en prismes triangulaires, avec reflets d’environnement, biseaux lumineux, circuits fins attachés aux faces, particules et anneau orbital diagonal indépendant. Le socle comporte trois niveaux métalliques et un dessus bleu nuit. Au clic, Entrée ou Espace, les fragments s’écartent et tournent autour d’un réseau volumétrique à treize nœuds. Le message « Explorez mon univers cybersécurité » apparaît et les cartes Pentest, SOC et Sécurité SI s’illuminent comme entrées vers les compétences et projets. Le second clic referme la géométrie. La transition dure 1,1 seconde indépendamment du nombre d’images affichées. Le bouton expose son état et un statut textuel est annoncé.
 
-La typographie a été reprise après comparaison côte à côte avec l’image : Tinos en romain, italique et gras, avec le nom en gras italique et des volutes SVG dessinées autour du A et sous le nom. La maquette étant une image, la famille d’origine n’est pas identifiée avec certitude ; les formes et proportions sont reconstituées. Le mode léger utilise désormais un cristal vectoriel à fragments et circuits, également interactif, sans remplacer une image par une autre.
+La typographie combine Tinos pour les textes et le prénom, et Cormorant Garamond gras italique pour ABOGOURIN, avec des courbes SVG autour du A et sous le nom. Les lettres du nom conservent leurs proportions naturelles, sans étirement horizontal. La famille exacte de l’image n’est pas identifiée avec certitude. La présentation indique « Étudiant à l’ESGIS, la pratique comme fil conducteur ». Les autres contenus vérifiés sont conservés.
 
 Les cartes animent des nœuds, un signal et des couches protectrices. Les cartes et boutons répondent au survol et au focus. Le monogramme a un halo lent ; les compétences, projets, notes et éléments de parcours apparaissent au scroll. La navigation suit la section active. La parallaxe du décor est limitée à quelques pixels.
 
@@ -34,10 +34,10 @@ Les sept sections, sept fiches projet partageables, CV, coordonnées et quatre w
 
 - Three.js est un chunk différé : démarrage après le contenu sur ordinateur, aucun téléchargement WebGL par défaut sur mobile ou connexion avec économie de données.
 - Rendu plafonné à 30 images/s et pixel ratio 1,25 ; aucune ombre temps réel ni post-traitement lourd. Les animations WebGL s’arrêtent hors écran, dans un onglet caché et en pause. Le dernier rendu est conservé lors de la pause.
-- Mode léger CSS interactif, également utilisé si WebGL échoue ; changement de mode mémorisé. Animations CSS du hero suspendues hors écran.
-- Préférence de mouvement réduit prise en compte, contrôle Pause/Animer, focus visibles, lien d’évitement, menu clavier et modale avec restitution du focus.
+- Adaptation automatique à la largeur, au pointeur et à l’économie de données ; repli vectoriel interactif si WebGL échoue. Les boutons de mode et de pause ont été retirés à la demande de Mohamed, ainsi que les anciennes préférences mémorisées. Animations suspendues hors écran.
+- Préférence de mouvement réduit du système prise en compte, focus visibles, lien d’évitement, menu clavier et modale avec restitution du focus.
 - HTML pré-rendu : accueil et sept fiches consultables sans JavaScript. Les interactions 3D et le formulaire nécessitent JavaScript.
-- Quatre styles Tinos locaux WOFF2 couvrant le français : environ 86 Ko au total ; décor WebP ~107 Ko. Aucun CDN à l’exécution.
+- Quatre styles Tinos locaux WOFF2 (~86 Ko) et la signature Cormorant Garamond (~39 Ko) ; décor WebP ~107 Ko. Aucun CDN à l’exécution.
 
 ## Vérifications et reproduction
 
@@ -73,7 +73,7 @@ Les rapports JSON locaux sont dans `test-results/` ; GitHub Actions les joint à
 
 Le contrôle d’intégrité distant vérifie le hash et les en-têtes de tous les fichiers publiés. Les mesures mobiles simulées historiques (CPU ×4, débit 1,6 Mbit/s, latence ajoutée 150 ms, cache navigateur désactivé) sont conservées dans `audit/v2-performance-after.json`. Elles concernaient la première version typographique Cormorant et ne décrivent pas les nouveaux fichiers Tinos. Aucun résultat LCP de cette ancienne version n’est présenté comme une mesure de la version actuelle. Le cristal et les polices doivent aussi être essayés sur les appareils physiques ciblés avant toute promesse de fluidité matérielle.
 
-Vite signale un chunk Three.js supérieur à 500 Ko non compressé (~131 Ko gzip). Il est différé et absent du téléchargement mobile par défaut. Il ne s’agit pas d’un échec de compilation.
+Vite signale un chunk Three.js supérieur à 500 Ko non compressé (~136 Ko gzip). Il est différé et absent du téléchargement mobile par défaut. Il ne s’agit pas d’un échec de compilation.
 
 ## Mettre à jour et prévisualiser
 

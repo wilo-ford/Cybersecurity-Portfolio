@@ -17,19 +17,9 @@ const icons = {
   code: Code
 };
 function initialLite() {
-  // The legacy ma-lite preference was also written by automatic CPU detection.
-  // Do not carry that ambiguous, silent animation shutdown into this version.
-  try {
-    const saved = localStorage.getItem('ma-render-quality');
-    if (saved !== null) return saved === 'lite';
-  } catch {}
   return !!navigator.connection?.saveData || matchMedia('(max-width: 900px), (pointer: coarse)').matches;
 }
 function initialPaused() {
-  try {
-    const saved = localStorage.getItem('ma-motion');
-    if (saved === 'playing' || saved === 'paused') return saved === 'paused';
-  } catch {}
   return matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 function SectionHeading({
@@ -71,15 +61,7 @@ function Portfolio() {
   const [lite, updateLite] = useState(true),
     [paused, updatePaused] = useState(true),
     [selected, setSelected] = useState(null);
-  const trigger = useRef(null),
-    qualityChanged = useRef(false);
-  const setLite = value => {
-    qualityChanged.current = true;
-    updateLite(value);
-    try {
-      localStorage.setItem('ma-render-quality', value ? 'lite' : 'full');
-    } catch {}
-  };
+  const trigger = useRef(null);
   const openProject = (project, event) => {
     trigger.current = event.currentTarget;
     setSelected(project);
@@ -93,18 +75,16 @@ function Portfolio() {
   useEffect(() => {
     updatePaused(initialPaused());
     let timeout;
-    const quality = initialLite();
-    if (!quality) timeout = setTimeout(() => {
-      if (!qualityChanged.current) updateLite(false);
-    }, 1500);
-    return () => clearTimeout(timeout);
+    const media=matchMedia('(max-width: 900px), (pointer: coarse)');
+    const connection=navigator.connection;
+    const adapt=()=>{
+      clearTimeout(timeout);
+      if(initialLite())updateLite(true);
+      else timeout=setTimeout(()=>updateLite(false),1500);
+    };
+    adapt();media.addEventListener('change',adapt);connection?.addEventListener?.('change',adapt);
+    return ()=>{clearTimeout(timeout);media.removeEventListener('change',adapt);connection?.removeEventListener?.('change',adapt);};
   }, []);
-  const setPaused = value => {
-    updatePaused(value);
-    try {
-      localStorage.setItem('ma-motion', value ? 'paused' : 'playing');
-    } catch {}
-  };
   useEffect(() => {
     const obs = new IntersectionObserver(entries => {
       for (const e of entries) if (e.isIntersecting) setActive(e.target.id);
@@ -142,8 +122,8 @@ function Portfolio() {
     <a className="skip-link" href="#contenu">Aller au contenu</a>
     <header className="site-header immersive-header"><div className="header-inner"><a className="header-brand" href="#accueil" aria-label="Mohamed ABOGOURIN, accueil"><Brand /><span className="header-name">Mohamed <b>ABOGOURIN</b></span></a><nav id="mobile-nav" aria-label="Navigation principale" className={menu ? 'nav open' : 'nav'}>{navigation.map(([id, name]) => <a key={id} href={'#' + id} className={active === id ? 'active' : ''} onClick={() => setMenu(false)} aria-current={active === id ? 'location' : undefined}>{name}</a>)}</nav>{profile.github && <a className="github-header" href={profile.github} target="_blank" rel="noreferrer"><Github size={17} />GitHub</a>}<a className="header-contact" href="#contact"><Mail size={15} />Me contacter</a><button className="menu-button icon-button" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="mobile-nav" aria-label={menu ? 'Fermer le menu' : 'Ouvrir le menu'}>{menu ? <X /> : <Menu />}</button></div></header>
     <main id="contenu">
-      <V2Hero lite={lite} setLite={setLite} paused={paused} setPaused={setPaused} />
-      <section id="a-propos" className="section page-width"><SectionHeading number="01" label="À PROPOS" title={<>Linux, réseaux,<br /><em>sécurité web.</em></>} /><div className="about-layout"><div className="about-mark" aria-hidden="true"><span className="about-cross">+</span><div className="monogram">MA<span>.</span></div><span className="about-coordinates">COTONOU, BÉNIN<br />6.36° N · 2.43° E</span><div className="about-ring" /></div><div className="about-copy"><p className="lead">Étudiant à Cotonou,<br />la pratique comme fil conducteur.</p><p>{profile.about}</p><p>Mon parcours Bandit est accompagné de quatre comptes rendus publics. Mes projets académiques abordent aussi la supervision Linux, la virtualisation et la conteneurisation.</p><div className="about-facts"><div><span>FORMATION</span><strong>L3 · Systèmes d’Information</strong><small>ESGIS, Cotonou</small></div><div><span>MON APPROCHE</span><strong>Pratique & documentation</strong><small>Laboratoires et projets académiques</small></div></div>{profile.cv && <a href={profile.cv} className="text-button" download>Télécharger mon CV <Download size={16} /></a>}</div></div></section>
+      <V2Hero lite={lite} paused={paused} />
+      <section id="a-propos" className="section page-width"><SectionHeading number="01" label="À PROPOS" title={<>Linux, réseaux,<br /><em>sécurité web.</em></>} /><div className="about-layout"><div className="about-mark" aria-hidden="true"><span className="about-cross">+</span><div className="monogram">MA<span>.</span></div><span className="about-coordinates">COTONOU, BÉNIN<br />6.36° N · 2.43° E</span><div className="about-ring" /></div><div className="about-copy"><p className="lead">Étudiant à l’ESGIS,<br />la pratique comme fil conducteur.</p><p>{profile.about}</p><p>Mon parcours Bandit est accompagné de quatre comptes rendus publics. Mes projets académiques abordent aussi la supervision Linux, la virtualisation et la conteneurisation.</p><div className="about-facts"><div><span>FORMATION</span><strong>L3 · Systèmes d’Information</strong><small>ESGIS, Cotonou</small></div><div><span>MON APPROCHE</span><strong>Pratique & documentation</strong><small>Laboratoires et projets académiques</small></div></div>{profile.cv && <a href={profile.cv} className="text-button" download>Télécharger mon CV <Download size={16} /></a>}</div></div></section>
       <section id="competences" className="section skills-section"><div className="page-width"><SectionHeading number="02" label="COMPÉTENCES" title={<>Des bases solides.<br /><em>Un apprentissage continu.</em></>}>Les outils que je pratique et les connaissances que je développe en laboratoire et en formation.</SectionHeading><div className="skills-grid">{skills.map((skill, i) => {
               const Icon = icons[skill.icon];
               return <article className="skill" key={skill.title}><div className="skill-top"><Icon size={23} strokeWidth={1.4} /><span>0{i + 1}</span></div><h3>{skill.title}</h3><p className="skill-level">{skill.label}</p><p>{skill.text}</p><div className="tags">{skill.tags.map(t => <span key={t}>{t}</span>)}</div></article>;

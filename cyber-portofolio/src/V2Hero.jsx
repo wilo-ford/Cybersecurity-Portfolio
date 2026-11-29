@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 const CrystalWebGL = lazy(() => import('./CrystalWebGL.jsx'));
-import { ArrowDown, ArrowRight, ArrowUpRight, Download, Pause, Play, Github, Linkedin, Mail, Crosshair, Layers3, ShieldCheck, Network, Code2, Eye, Activity, Box, Globe2, Terminal, Container, Shield, Cpu } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Download, Github, Linkedin, Mail, Crosshair, Layers3, ShieldCheck, Network, Code2, Eye, Activity, Box, Globe2, Terminal, Container, Shield, Cpu } from 'lucide-react';
 import { profile } from './content';
 import CrystalFallback from './CrystalFallback.jsx';
 import './v2-hero.css';
@@ -27,7 +27,7 @@ function DomainMotion({ index }) {
     {index === 0 ? <><path d="M10 51L35 10 55 45 80 18 94 53 10 51 80 18M35 10L94 53M55 45L10 51"/>{[[10,51],[35,10],[55,45],[80,18],[94,53]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="2.5" style={{animationDelay:`${i*.4}s`}}/>)}</> : index === 1 ? <>{Array.from({length:18},(_,i)=><rect key={i} x={i*5+5} y={51-(i*17%37)} width="2.5" height={5+(i*17%37)} style={{animationDelay:`${i*.12}s`}}/>)}<path d="M3 57H98M3 37H98M3 17H98"/></> : <>{[0,1,2].map(i=><path key={i} d={`M12 ${16+i*13}L49 ${3+i*13} 88 ${16+i*13} 49 ${30+i*13}Z`} style={{animationDelay:`${i*.4}s`}}/>)}</>}
   </svg>;
 }
-export default function V2Hero({ lite, setLite, paused, setPaused }) {
+export default function V2Hero({ lite, paused }) {
   const hero = useRef(null);
   const [open, setOpen] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
@@ -50,7 +50,7 @@ export default function V2Hero({ lite, setLite, paused, setPaused }) {
     <div className="v2-hero-main">
       <div className="v2-copy">
         <p className="v2-eyebrow"><span/> PORTFOLIO · CYBERSÉCURITÉ</p>
-        <h1><span>Mohamed</span><em><svg className="v2-name-flourish" viewBox="0 0 520 110" fill="none" aria-hidden="true"><path d="M101 31C89 54 77 77 50 88C28 98 4 96 7 81C9 64 48 60 78 67M81 94C186 109 312 86 449 94C479 96 489 110 517 98"/></svg>ABOGOURIN</em></h1>
+        <h1><span>Mohamed</span><em><svg className="v2-name-flourish" viewBox="0 0 520 120" fill="none" aria-hidden="true"><defs><linearGradient id="signature-ink" x1="0" x2="520" gradientUnits="userSpaceOnUse"><stop stopColor="#438ee8"/><stop offset=".24" stopColor="#8ac4ff"/><stop offset="1" stopColor="#3c7bcd"/></linearGradient></defs><path d="M111 16C99 43 80 65 49 59C17 52-15 55-14 74C-13 87 8 90 26 86C56 79 80 51 94 23"/><path d="M95 99C208 111 350 89 438 97C468 100 482 110 513 103"/></svg>ABOGOURIN</em></h1>
         <p className="v2-role">Étudiant en L3 Informatique, spécialisé en systèmes d’information, passionné par la cybersécurité, le pentest et les opérations SOC.</p>
         <div className="v2-actions"><a href="#projets" className="v2-primary">Découvrir mes projets <ArrowRight size={17}/></a>{profile.cv && <a href={profile.cv} download className="v2-secondary">Télécharger mon CV <Download size={16}/></a>}</div>
         <div className="v2-socials"><a href={profile.github} aria-label="GitHub" target="_blank" rel="noopener noreferrer"><Github size={18}/></a>{profile.linkedin && <a href={profile.linkedin} aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><Linkedin size={18}/></a>}<a href={"mailto:"+profile.email} aria-label="Email"><Mail size={18}/></a></div>
@@ -61,7 +61,7 @@ export default function V2Hero({ lite, setLite, paused, setPaused }) {
           {!lite && visited && !webglFailed && <Suspense fallback={null}><CrystalWebGL open={open} paused={paused} onUnavailable={() => setWebglFailed(true)}/></Suspense>}
         </button>
         <p id="crystal-status" className="v2-crystal-caption" role="status">{open ? <><strong>Explorez mon univers cybersécurité</strong><span>Réseau révélé · choisissez un domaine ci-dessous</span></> : 'Cliquez pour révéler le réseau'}</p>
-        {webglFailed && <p className="v2-render-note" role="status">Version légère active · interaction conservée</p>}
+        {webglFailed && <p className="v2-render-note sr-only" role="status">Le cristal interactif reste disponible.</p>}
       </div>
     </div>
     <div className="v2-domains" aria-label="Mes domaines d’intérêt">{paths.map((item,index)=><a className="v2-domain" href={item.href} key={item.title}><span className="v2-domain-icon"><item.icon size={42} strokeWidth={1.45}/></span><span><strong>{item.title}</strong><small>{item.sub}</small></span><DomainMotion index={index}/><ArrowUpRight className="v2-domain-arrow" size={20}/></a>)}</div>
@@ -73,6 +73,6 @@ export default function V2Hero({ lite, setLite, paused, setPaused }) {
       </div>
       <div className="v2-skills-preview"><p className="v2-strip-label">COMPÉTENCES CLÉS</p><div className="v2-skill-tiles">{skillTiles.map(({label,icon:Icon})=><a key={label} href="#competences" className="v2-skill-tile"><Icon size={27} strokeWidth={1.6}/><span>{label}</span></a>)}</div></div>
     </div>
-    <div className="v2-bottom"><a href="#a-propos"><ArrowDown size={14}/> DÉCOUVRIR MON PARCOURS</a><div><button aria-pressed={lite} onClick={()=>setLite(!lite)}>{lite ? 'Mode détaillé' : 'Mode léger'}</button><button aria-pressed={paused} onClick={()=>setPaused(!paused)}>{paused ? <Play size={13}/> : <Pause size={13}/>} {paused ? 'Animer' : 'Pause'}</button></div></div>
+    <div className="v2-bottom"><a href="#a-propos"><ArrowDown size={14}/> DÉCOUVRIR MON PARCOURS</a></div>
   </section>;
 }

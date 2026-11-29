@@ -1,5 +1,6 @@
 /* Approved architecture direction. Artwork is a backdrop; UI and crystal remain live. */
 @font-face{font-family:Reference;src:url('/fonts/tinos-bold-italic.woff2') format('woff2');font-style:italic;font-weight:700;font-display:swap}
+@font-face{font-family:Signature;src:url('/fonts/cormorant-garamond-italic.woff2') format('woff2');font-style:italic;font-weight:700;font-display:swap}
 @font-face{font-family:Reference;src:url('/fonts/tinos.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:Reference;src:url('/fonts/tinos-italic.woff2') format('woff2');font-style:italic;font-weight:400;font-display:swap}
 @font-face{font-family:Reference;src:url('/fonts/tinos-bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
@@ -74,10 +75,10 @@ body{background:#030c1b}.site-header.immersive-header{position:absolute;inset:0 
 :root{font-family:Reference,Georgia,serif}
 body,button,input,textarea,select{font-family:Reference,Georgia,serif}
 .v2-copy h1 span{font-weight:700;font-size:clamp(64px,5.4vw,86px);line-height:.84}
-.v2-copy h1 em{font-weight:700;font-size:clamp(51px,4.3vw,72px);line-height:.9;letter-spacing:-.02em;transform:scaleX(1.1);transform-origin:left center;background:linear-gradient(#b6d7ff,#5b9af0);background-clip:text;-webkit-text-fill-color:transparent}
+.v2-copy h1 em{font-family:Signature,Reference,Georgia,serif;font-weight:700;font-size:clamp(58px,5.6vw,90px);line-height:.76;letter-spacing:0;transform:none;background:linear-gradient(#b6d7ff,#5b9af0);background-clip:text;-webkit-text-fill-color:transparent}
 .v2-copy h1 em:before,.v2-copy h1 em:after{display:none}
-.v2-name-flourish{position:absolute;left:-12%;bottom:-13%;width:115%;height:135%;overflow:visible;pointer-events:none;color:#438aea}
-.v2-name-flourish path{stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.v2-name-flourish{position:absolute;left:-10%;bottom:-18%;width:112%;height:150%;overflow:visible;pointer-events:none}
+.v2-name-flourish path{stroke:url(#signature-ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .v2-copy .v2-role{font-family:Reference,Georgia,serif;font-weight:400;font-size:15px;line-height:1.3;max-width:430px;margin-top:20px}
 .v2-crystal-caption{display:block;text-align:center;opacity:0;bottom:-8px;transition:opacity .5s;letter-spacing:0;font-family:Reference,Georgia,serif}
 .v2-crystal-button:focus-visible+.v2-crystal-caption,.is-exploring .v2-crystal-caption{opacity:1}
@@ -86,5 +87,5 @@ body,button,input,textarea,select{font-family:Reference,Georgia,serif}
 .is-exploring .v2-domain{border-color:#bddeff;box-shadow:inset 0 1px 10px #d7ecff60,inset 0 -6px 16px #168cff70,0 3px 20px #147bff45}
 .is-exploring .v2-domain-arrow{color:#fff;filter:drop-shadow(0 0 4px #43b6ff)}
 .project-content h3,.skill h3,.section-heading h2,.contact-heading h2,.case-study h1,.practice-block h3{font-family:Reference,Georgia,serif}
-@media(max-width:760px){.v2-copy h1 span{font-size:75px}.v2-copy h1 em{font-size:60px}.v2-crystal-caption strong{font-size:17px}}
-@media(max-width:480px){.v2-copy h1 span{font-size:clamp(58px,17.5vw,73px)}.v2-copy h1 em{font-size:clamp(42px,12.6vw,56px);transform:none}.v2-copy .v2-role{font-size:14px;line-height:1.5}.v2-name-flourish{left:-8%;width:110%}}
+@media(max-width:760px){.v2-copy h1 span{font-size:75px}.v2-copy h1 em{font-size:72px}.v2-crystal-caption strong{font-size:17px}}
+@media(max-width:480px){.v2-copy h1 span{font-size:clamp(58px,17.5vw,73px)}.v2-copy h1 em{font-size:clamp(48px,15.6vw,64px)}.v2-copy .v2-role{font-size:14px;line-height:1.5}.v2-name-flourish{left:-8%;width:110%}}

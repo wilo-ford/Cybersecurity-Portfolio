@@ -112,12 +112,15 @@ export default function CrystalWebGL({ open, paused, onUnavailable }) {
     for(let i=0;i<36;i++)dust.push(Math.sin(i*32.7)*1.9,Math.cos(i*18.4)*1.7,Math.sin(i*27.1)*.9);
     particles.add(new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(dust,3)),new THREE.PointsMaterial({map:glowTexture,color:0x63c7ff,size:.07,transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false})));
     host.appendChild(renderer.domElement);host.dataset.ready='true';renderer.domElement.setAttribute('aria-hidden','true');
-    let frame=0,last=0,time=0,visible=true,disposed=false,openness=0,lastTarget=0,transitionFrom=0,transitionStart=0;
+    let frame=0,last=0,lastRender=0,time=0,visible=true,disposed=false,openness=0,lastTarget=0,transitionFrom=0,transitionStart=0;
     function schedule(){if(!frame&&visible&&!document.hidden&&!disposed)frame=requestAnimationFrame(render);}
     function render(now){
       frame=0;if(!visible||document.hidden||disposed)return;
-      if(now-last<1000/30){schedule();return;}
-      const dt=Math.min((now-last)/1000,.06);last=now;const {open,paused}=controls.current,target=open?1:0;
+      const interval=1000/30,elapsed=now-last;
+      if(elapsed<interval){schedule();return;}
+      const dt=Math.min((now-lastRender)/1000,.06);lastRender=now;
+      // Keep the fractional remainder: resetting to now skips extra refresh cycles.
+      last=now-elapsed%interval;const {open,paused}=controls.current,target=open?1:0;
       if(target!==lastTarget){transitionFrom=openness;transitionStart=now;lastTarget=target;}
       const transition=Math.min(1,(now-transitionStart)/1100),ease=1-Math.pow(1-transition,3);
       openness=matchMedia('(prefers-reduced-motion: reduce)').matches?target:transitionFrom+(target-transitionFrom)*ease;

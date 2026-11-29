@@ -99,4 +99,5 @@ jobs:
           path: |
             cyber-portofolio/screenshots/
             cyber-portofolio/test-results/*.json
+            cyber-portofolio/dist/
           retention-days: 7
