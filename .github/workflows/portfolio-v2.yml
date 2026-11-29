@@ -89,6 +89,8 @@ jobs:
         run: |
           node scripts/contact-check.cjs
           node scripts/visual-check.cjs
+          node scripts/social-card.cjs
+          cp public/partage-portfolio.png dist/partage-portfolio.png
           test -s screenshots/accueil-1536x864.png
           test -s screenshots/accueil-1440x900.png
           test -s screenshots/accueil-390x844.png
